@@ -1,38 +1,28 @@
-# RtAudio
+# Realtime audio processing (reverb and delay)
 
-[![Build Status](https://travis-ci.org/thestk/rtaudio.svg?branch=master)](https://travis-ci.org/thestk/rtaudio)
+> [!NOTE]
+> This repo is based on the [rtaudio](https://github.com/thestk/rtaudio) library. More, Pr. [Thomas Hueber](https://github.com/thueber/) provided base code (`Data.cpp/hpp`) and start of `duplex.cpp` also technical assistance. It was a short solo project with most of the code (not counting rtaudio) was provided by Pr. Thomas Hueber. 
 
-A set of C++ classes that provide a common API for realtime audio input/output across Linux (native ALSA, JACK, PulseAudio and OSS), Macintosh OS X (CoreAudio and JACK), and Windows (DirectSound, ASIO and WASAPI) operating systems.
+Use rtaudio to process stream input and output used by the `duplex.cpp` `main` function. The file `tests/imples` is a reverb effect that can process the input signal. For processing, the `Data` class manages two buffers and processes these buffers based on rtaudio streams (input and output) with the reverb impulse response. 
 
-By Gary P. Scavone, 2001-2019 (and many other developers!)
+Two method are used to process the audio signal: classic convolution product or classic complex product based on FFT. **Note regarding complex functions**, that FFT is not implemented by me, only complex product was implemented by me.
 
-This distribution of RtAudio contains the following:
+Assignment was to manage the buffers lifes and processing (buffer IO and convolution/FFT) to reverb host sound input.
 
-- doc:      RtAudio documentation (see doc/html/index.html)
-- tests:    example RtAudio programs
-- include:  header and source files necessary for ASIO, DS & OSS compilation
-- tests/Windows: Visual C++ .net test program workspace and projects
+## Build and Usage
 
-## Overview
+```bash
+mkdir build && cd build
+cmake .. -DRTAUDIO_BUILD_TESTING=ON
+# duplex lives in build/tests/duplex, needs `imples` in the cwd. 
+```
 
-RtAudio is a set of C++ classes that provides a common API (Application Programming Interface) for realtime audio input/output across Linux (native ALSA, JACK, PulseAudio and OSS), Macintosh OS X and Windows (DirectSound, ASIO and WASAPI) operating systems.  RtAudio significantly simplifies the process of interacting with computer audio hardware.  It was designed with the following objectives:
+```bash
+usage: duplex buffer_size impulsion_size est_frequence
+     buffer_size = frames' number in a buffer,
+     impulsion_size = frames' number in ./imples,
+     est_frequence = Use FFT or convolution for processing
+```
 
-  - object-oriented C++ design
-  - simple, common API across all supported platforms
-  - only one source and one header file for easy inclusion in programming projects
-  - allow simultaneous multi-api support
-  - support dynamic connection of devices
-  - provide extensive audio device parameter control
-  - allow audio device capability probing
-  - automatic internal conversion for data format, channel number compensation, (de)interleaving, and byte-swapping
-
-RtAudio incorporates the concept of audio streams, which represent audio output (playback) and/or input (recording).  Available audio devices and their capabilities can be enumerated and then specified when opening a stream.  Where applicable, multiple API support can be compiled and a particular API specified when creating an RtAudio instance.  See the \ref apinotes section for information specific to each of the supported audio APIs.
-
-## Further Reading
-
-For complete documentation on RtAudio, see the doc directory of the distribution or surf to http://www.music.mcgill.ca/~gary/rtaudio/.
-
-
-## Legal and ethical:
-
-The RtAudio license is similar to the MIT License.  Please see [LICENSE](LICENSE).
+> [!CAUTION]
+> I do not know the number of `double` (`MY_TYPE` in the code) has `imples`, so binary cannot be run. Could be investigated though ...

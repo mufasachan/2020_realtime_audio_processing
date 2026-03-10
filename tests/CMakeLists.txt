@@ -9,7 +9,7 @@ add_executable(audioprobe audioprobe.cpp)
 target_link_libraries(audioprobe ${LIBRTAUDIO} ${LINKLIBS})
 
 add_executable(playsaw playsaw.cpp)
-target_link_libraries(playsaw ${LIBRTAUDIO} ${LINKLIBS})
+target_link_libraries(playsaw rtaudio ${LINKLIBS})
 
 add_executable(playraw playraw.cpp)
 target_link_libraries(playraw ${LIBRTAUDIO} ${LINKLIBS})
@@ -18,7 +18,7 @@ add_executable(record record.cpp)
 target_link_libraries(record ${LIBRTAUDIO} ${LINKLIBS})
 
 add_executable(duplex duplex.cpp)
-target_link_libraries(duplex ${LIBRTAUDIO} ${LINKLIBS})
+target_link_libraries(duplex rtaudio ${LINKLIBS})
 
 add_executable(apinames apinames.cpp)
 target_link_libraries(apinames ${LIBRTAUDIO} ${LINKLIBS})
